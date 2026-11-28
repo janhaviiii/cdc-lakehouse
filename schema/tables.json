@@ -1,0 +1,62 @@
+{
+  "_comment": "Machine-readable copy of 001_gtm_schema.sql. Types: bigint, int, text, decimal(p,s), date, timestamptz. A Scala test checks the streaming job against this file.",
+  "accounts": {
+    "pk": "account_id",
+    "columns": [
+      ["account_id", "bigint"],
+      ["name", "text"],
+      ["industry", "text"],
+      ["region", "text"],
+      ["segment", "text"],
+      ["employee_count", "int"],
+      ["annual_revenue", "decimal(14,2)"],
+      ["created_at", "timestamptz"],
+      ["updated_at", "timestamptz"]
+    ]
+  },
+  "contacts": {
+    "pk": "contact_id",
+    "columns": [
+      ["contact_id", "bigint"],
+      ["account_id", "bigint"],
+      ["first_name", "text"],
+      ["last_name", "text"],
+      ["email", "text"],
+      ["title", "text"],
+      ["lifecycle_stage", "text"],
+      ["created_at", "timestamptz"],
+      ["updated_at", "timestamptz"]
+    ]
+  },
+  "opportunities": {
+    "pk": "opportunity_id",
+    "columns": [
+      ["opportunity_id", "bigint"],
+      ["account_id", "bigint"],
+      ["name", "text"],
+      ["owner", "text"],
+      ["stage", "text"],
+      ["amount", "decimal(12,2)"],
+      ["close_date", "date"],
+      ["created_at", "timestamptz"],
+      ["updated_at", "timestamptz"]
+    ]
+  },
+  "support_tickets": {
+    "pk": "ticket_id",
+    "columns": [
+      ["ticket_id", "bigint"],
+      ["account_id", "bigint"],
+      ["contact_id", "bigint"],
+      ["product", "text"],
+      ["priority", "text"],
+      ["status", "text"],
+      ["subject", "text"],
+      ["body", "text"],
+      ["created_at", "timestamptz"],
+      ["sla_due_at", "timestamptz"],
+      ["resolved_at", "timestamptz"],
+      ["updated_at", "timestamptz"]
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "gtm-postgres-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "gtm",
+    "database.password": "gtm",
+    "database.dbname": "gtm",
+    "topic.prefix": "gtm",
+    "table.include.list": "public.accounts,public.contacts,public.opportunities,public.support_tickets",
+    "publication.name": "gtm_cdc_pub",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "gtm_debezium",
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "string",
+    "tombstones.on.delete": "false",
+    "poll.interval.ms": "50",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}

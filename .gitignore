@@ -1,0 +1,16 @@
+.venv/
+.tools/
+lakehouse/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.pytest_cache/
+streaming/target/
+streaming/project/target/
+streaming/project/project/
+.bsp/
+.idea/
+.vscode/
+results/traffic_*.json

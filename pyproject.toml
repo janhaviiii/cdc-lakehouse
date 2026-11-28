@@ -1,0 +1,37 @@
+[project]
+name = "cdc-lakehouse"
+version = "0.1.0"
+description = "CDC + streaming + batch lakehouse for GTM (sales, marketing, support) data"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pyspark==4.0.1",
+    "delta-spark==4.0.1",
+    "deltalake>=1.1,<2",
+    "pyarrow>=18",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.2",
+    "faker>=30",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.28",
+    "grpcio>=1.68",
+    "grpcio-tools>=1.68",
+    "protobuf>=5.28",
+    "pytest>=8.3",
+]
+
+[tool.uv]
+# Reproducible resolves: ignore anything published after this date.
+exclude-newer = "2026-11-15T00:00:00Z"
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["serving/tests", "ai/tests"]
+pythonpath = ["serving", "generator", "ai", "."]
+
+[project.optional-dependencies]
+# AI layer extras: local embeddings and the MCP server SDK. `uv sync --extra ai`
+ai = [
+    "sentence-transformers>=3.3",
+    "mcp>=1.2",
+]

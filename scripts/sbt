@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Project-local sbt: downloads the sbt launcher from Maven Central into .tools/
+# and keeps all sbt / coursier caches inside the repo folder.
+set -euo pipefail
+SBT_VERSION=1.12.11
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TOOLS="$ROOT/.tools"
+JAR="$TOOLS/sbt-launch-$SBT_VERSION.jar"
+mkdir -p "$TOOLS"
+if [[ ! -f "$JAR" ]]; then
+  base="https://repo1.maven.org/maven2/org/scala-sbt/sbt-launch/$SBT_VERSION/sbt-launch-$SBT_VERSION.jar"
+  curl -fsSL -o "$JAR.tmp" "$base"
+  echo "$(curl -fsSL "$base.sha1")  $JAR.tmp" | sha1sum -c - >/dev/null
+  mv "$JAR.tmp" "$JAR"
+fi
+JAVA_HOME="${JAVA_HOME:-$("$ROOT/scripts/find-java.sh")}"
+export COURSIER_CACHE="$TOOLS/coursier"
+exec "$JAVA_HOME/bin/java" -Xms256m -Xmx1536m \
+  -Dsbt.boot.directory="$TOOLS/sbt-boot" -Dsbt.global.base="$TOOLS/sbt-global" \
+  -Dsbt.ivy.home="$TOOLS/ivy2" -Dsbt.supershell=false -Dsbt.server.forcestart=false \
+  -jar "$JAR" "$@"
