@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package gtm.v1;
+
+// Read-only access to gold lakehouse tables. Same data as the REST API.
+service GoldService {
+  rpc GetAccountHealth (AccountHealthRequest) returns (AccountHealth);
+  rpc ListPipeline (PipelineRequest) returns (PipelineResponse);
+  rpc GetTicketSla (TicketSlaRequest) returns (TicketSlaResponse);
+}
+
+message AccountHealthRequest { int64 account_id = 1; }
+
+message AccountHealth {
+  int64 account_id = 1;
+  string name = 2;
+  string segment = 3;
+  string region = 4;
+  int64 contacts = 5;
+  double open_pipeline = 6;
+  int64 won_deals = 7;
+  int64 lost_deals = 8;
+  int64 open_tickets = 9;
+  int64 open_breached_tickets = 10;
+  double health_score = 11;
+  string health_band = 12;
+}
+
+message PipelineRequest {
+  string stage = 1;      // optional filter, empty = all
+  string from_date = 2;  // YYYY-MM-DD, optional
+  string to_date = 3;    // YYYY-MM-DD, optional
+}
+
+message PipelineRow {
+  string close_date = 1;
+  string stage = 2;
+  int64 opportunity_count = 3;
+  double total_amount = 4;
+  double weighted_amount = 5;
+}
+
+message PipelineResponse { repeated PipelineRow rows = 1; int64 table_version = 2; }
+
+message TicketSlaRequest { string product = 1; }  // empty = all products
+
+message TicketSlaRow {
+  string product = 1;
+  int64 total_tickets = 2;
+  int64 open_backlog = 3;
+  int64 open_high_priority = 4;
+  int64 sla_breached = 5;
+  int64 open_breached = 6;
+  double breach_rate_pct = 7;
+  double avg_resolution_hours = 8;
+}
+
+message TicketSlaResponse { repeated TicketSlaRow rows = 1; int64 table_version = 2; }

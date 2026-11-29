@@ -1,0 +1,20 @@
+{"id": 1, "question": "How many accounts are in the at_risk health band?", "sql": "SELECT COUNT(*) FROM gold.account_health WHERE health_band = 'at_risk'"}
+{"id": 2, "question": "Which 5 accounts have the highest health score?", "sql": "SELECT name FROM gold.account_health ORDER BY health_score DESC, account_id LIMIT 5"}
+{"id": 3, "question": "What is the average health score per segment?", "sql": "SELECT segment, ROUND(AVG(health_score), 2) FROM gold.account_health GROUP BY segment"}
+{"id": 4, "question": "Total open pipeline amount across all accounts", "sql": "SELECT SUM(open_pipeline) FROM gold.account_health"}
+{"id": 5, "question": "Which product has the highest SLA breach rate?", "sql": "SELECT product FROM gold.ticket_sla ORDER BY breach_rate_pct DESC LIMIT 1"}
+{"id": 6, "question": "Open ticket backlog for each product", "sql": "SELECT product, open_backlog FROM gold.ticket_sla"}
+{"id": 7, "question": "How many tickets breached SLA in total?", "sql": "SELECT SUM(sla_breached) FROM gold.ticket_sla"}
+{"id": 8, "question": "Average resolution hours for Recruiter tickets", "sql": "SELECT avg_resolution_hours FROM gold.ticket_sla WHERE product = 'Recruiter'"}
+{"id": 9, "question": "Total pipeline amount by stage", "sql": "SELECT stage, SUM(total_amount) FROM gold.pipeline_daily GROUP BY stage"}
+{"id": 10, "question": "How many opportunities are in negotiation?", "sql": "SELECT SUM(opportunity_count) FROM gold.pipeline_daily WHERE stage = 'negotiation'"}
+{"id": 11, "question": "Total weighted pipeline for deals not yet closed", "sql": "SELECT SUM(weighted_amount) FROM gold.pipeline_daily WHERE stage NOT IN ('closed_won', 'closed_lost')"}
+{"id": 12, "question": "How many accounts are in each region?", "sql": "SELECT region, COUNT(*) FROM silver.accounts GROUP BY region"}
+{"id": 13, "question": "How many Enterprise accounts are in EMEA?", "sql": "SELECT COUNT(*) FROM silver.accounts WHERE segment = 'Enterprise' AND region = 'EMEA'"}
+{"id": 14, "question": "Which sales rep owns the most closed_won deals?", "sql": "SELECT owner FROM silver.opportunities WHERE stage = 'closed_won' GROUP BY owner ORDER BY COUNT(*) DESC, owner LIMIT 1"}
+{"id": 15, "question": "Total amount of closed_won opportunities", "sql": "SELECT SUM(amount) FROM silver.opportunities WHERE stage = 'closed_won'"}
+{"id": 16, "question": "How many urgent tickets are still open or pending?", "sql": "SELECT COUNT(*) FROM silver.support_tickets WHERE priority = 'urgent' AND status IN ('open', 'pending')"}
+{"id": 17, "question": "Number of tickets per priority", "sql": "SELECT priority, COUNT(*) FROM silver.support_tickets GROUP BY priority"}
+{"id": 18, "question": "How many contacts are at the customer lifecycle stage?", "sql": "SELECT COUNT(*) FROM silver.contacts WHERE lifecycle_stage = 'customer'"}
+{"id": 19, "question": "Which industry has the most accounts?", "sql": "SELECT industry FROM silver.accounts GROUP BY industry ORDER BY COUNT(*) DESC, industry LIMIT 1"}
+{"id": 20, "question": "Names of at_risk accounts in the Enterprise segment", "sql": "SELECT name FROM gold.account_health WHERE health_band = 'at_risk' AND segment = 'Enterprise'"}
